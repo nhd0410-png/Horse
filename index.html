@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Task 1: Horse Evolution Quest (40M Years)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-parchment: #f7f4ed;
+      --card-surface: #ffffff;
+      --ink-primary: #1e293b;
+      --ink-secondary: #475569;
+      --accent-amber: #b45309;
+      --accent-emerald: #047857;
+      --accent-slate: #334155;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      background-image: radial-gradient(#d6cfc2 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Custom animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.35); opacity: 0; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hotspot-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.2s infinite;
+    }
+
+    .stage-card-active {
+      border-color: #b45309 !important;
+      background: linear-gradient(to bottom right, #fffbeb, #ffffff);
+      box-shadow: 0 10px 25px -5px rgba(180, 83, 9, 0.15);
+    }
+
+    /* Custom scrollbar for sleek feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efeae0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c7beae;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a89f8e;
+    }
+
+    .token-chip {
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .token-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .token-chip:active:not(:disabled) {
+      transform: translateY(0px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION & GAMIFICATION HUD -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-stone-100 border-b border-amber-700/40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-inner text-white font-display font-bold text-xl">
+          🐎
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-amber-50">
+              Equus Evolution Quest
+            </h1>
+            <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              IELTS Task 1
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">40 Million Years • Process & Comparison Mastery</p>
+        </div>
+      </div>
+
+      <!-- Band Meter & Stats -->
+      <div class="flex items-center gap-2 sm:gap-4 flex-wrap">
+        <!-- Band Score Meter -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-3">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Est. Task 1 Band</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="hud-band" class="font-display font-bold text-lg text-amber-400">Band 5.0</span>
+              <span id="hud-xp" class="text-xs text-slate-400">(0 XP)</span>
+            </div>
+          </div>
+          <div class="w-20 sm:w-28 h-2.5 bg-slate-700 rounded-full overflow-hidden">
+            <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400 transition-all duration-500" style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <!-- Streak Badge -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-center min-w-[68px]">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Streak</div>
+          <div class="font-bold text-sm text-emerald-400" id="hud-streak">🔥 0</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-1.5">
+          <button id="btn-cheatsheet" onclick="toggleCheatSheet(true)" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold shadow transition flex items-center gap-1.5 cursor-pointer">
+            <span>📖</span>
+            <span class="hidden md:inline">Band 9 Cheat Sheet</span>
+            <span class="md:hidden">Guide</span>
+          </button>
+          <button id="btn-sound" onclick="toggleSound()" title="Toggle Sound Effects" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm transition cursor-pointer">
+            🔊
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE NAVIGATION TABS -->
+    <nav class="bg-slate-800/70 border-t border-slate-700/80 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 py-2 min-w-max">
+        <button onclick="switchMode('museum')" id="tab-museum" class="mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <span>🏛️</span>
+          <span>0. Interactive Diagram</span>
+        </button>
+        <button onclick="switchMode('lab')" id="tab-lab" class="mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <span>🦴</span>
+          <span>1. Anatomy & Vocab Lab</span>
+          <span id="badge-lab" class="text-[10px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-300">0/8</span>
+        </button>
+        <button onclick="switchMode('architect')" id="tab-architect" class="mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <span>✍️</span>
+          <span>2. Intro & Overview Architect</span>
+          <span id="badge-architect" class="text-[10px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-300">0/4</span>
+        </button>
+        <button onclick="switchMode('arena')" id="tab-arena" class="mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <span>⚡</span>
+          <span>3. Comparison Arena</span>
+          <span id="badge-arena" class="text-[10px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-300">0/6</span>
+        </button>
+        <button onclick="switchMode('blueprint')" id="tab-blueprint" class="mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer">
+          <span>📜</span>
+          <span>4. 150+ Word Essay Blueprint</span>
+          <span id="badge-blueprint" class="text-[10px] px-1.5 py-0.2 rounded bg-slate-700 text-slate-300">0/4</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ========================================================= -->
+    <!-- MODE 0: INTERACTIVE MUSEUM DIAGRAM & EVOLUTION TIMELINE   -->
+    <!-- ========================================================= -->
+    <section id="view-museum" class="space-y-6 animate-pop">
+      <!-- Prompt Banner -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2.5 py-1 rounded-md">
+            <span>Official Task 1 Prompt Simulation</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+            "The diagrams below show the development of the horse over a period of 40 million years."
+          </h2>
+          <p class="text-sm text-slate-600">
+            Summarise the information by selecting and reporting the main features, and make comparisons where relevant. <strong class="text-slate-800">Write at least 150 words.</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="switchMode('lab')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow transition cursor-pointer">
+            Start Quest 1: Vocab Lab →
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Evolutionary Stage Selector & Visual Canvas -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 8 Cols: Interactive SVG Evolutionary Showcase -->
+        <div class="lg:col-span-8 bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-stone-100">
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900">Interactive Fossil & Foot Structure Explorer</h3>
+              <p class="text-xs text-slate-500">Click any stage below or tap the glowing <span class="text-amber-600 font-semibold">amber hotspots</span> on the specimen to inspect IELTS Band 8+ vocabulary.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl">
+              <button onclick="setSpecimenView('both')" id="view-btn-both" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer">Body + Foot</button>
+              <button onclick="setSpecimenView('foot')" id="view-btn-foot" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Foot Zoom</button>
+            </div>
+          </div>
+
+          <!-- SVG Specimen Display -->
+          <div class="relative my-4 bg-gradient-to-b from-amber-50/60 via-stone-50 to-stone-100/90 border border-stone-200/80 rounded-2xl p-4 overflow-hidden">
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+              <span id="stage-era-pill" class="font-bold text-amber-900 bg-amber-200/70 px-2.5 py-0.5 rounded-full">40 Million Years Ago</span>
+              <span id="stage-scale-label" class="font-medium">Relative Height: ~0.4m (Fox-sized)</span>
+            </div>
+
+            <div id="svg-stage-container" class="w-full h-[270px] sm:h-[310px] flex items-center justify-center">
+              <!-- Dynamically injected SVG for selected stage -->
+            </div>
+
+            <!-- Timeline Scrubber Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3 pt-3 border-t border-stone-200/80">
+              <button onclick="selectMuseumStage(0)" id="stage-btn-0" class="stage-selector text-left p-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-amber-400 transition cursor-pointer">
+                <div class="text-[11px] font-bold text-amber-700">40M Years Ago</div>
+                <div class="font-display font-bold text-sm text-slate-900">1. Eohippus</div>
+                <div class="text-[11px] text-slate-500 truncate">4 slender toes</div>
+              </button>
+              <button onclick="selectMuseumStage(1)" id="stage-btn-1" class="stage-selector text-left p-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-amber-400 transition cursor-pointer">
+                <div class="text-[11px] font-bold text-amber-700">30M Years Ago</div>
+                <div class="font-display font-bold text-sm text-slate-900">2. Mesohippus</div>
+                <div class="text-[11px] text-slate-500 truncate">3 toes, thicker middle</div>
+              </button>
+              <button onclick="selectMuseumStage(2)" id="stage-btn-2" class="stage-selector text-left p-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-amber-400 transition cursor-pointer">
+                <div class="text-[11px] font-bold text-amber-700">15M Years Ago</div>
+                <div class="font-display font-bold text-sm text-slate-900">3. Merychippus</div>
+                <div class="text-[11px] text-slate-500 truncate">Dominant central digit</div>
+              </button>
+              <button onclick="selectMuseumStage(3)" id="stage-btn-3" class="stage-selector text-left p-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-amber-400 transition cursor-pointer">
+                <div class="text-[11px] font-bold text-emerald-700">Present Day</div>
+                <div class="font-display font-bold text-sm text-slate-900">4. Modern Horse</div>
+                <div class="text-[11px] text-slate-500 truncate">Single fused hoof</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Overall Trend Strip -->
+          <div class="bg-slate-900 text-stone-100 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div class="text-xs leading-relaxed">
+              <span class="text-amber-400 font-bold uppercase tracking-wider">Key Overview Takeaway:</span>
+              Over 40 million years, the horse underwent a <span class="underline decoration-amber-400">marked increase in overall body stature</span> while its <span class="underline decoration-emerald-400">multiple slender toes gradually diminished and fused into a single solid hoof</span>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Anatomical Inspector & Band 8+ Vocab Card -->
+        <div class="lg:col-span-4 flex flex-col gap-4">
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Specimen Field Notes</span>
+                <span id="inspector-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Stage 1 of 4</span>
+              </div>
+              <h3 id="inspector-title" class="font-display text-2xl font-bold text-slate-900 mb-1">Eohippus</h3>
+              <p id="inspector-subtitle" class="text-xs font-medium text-amber-700 mb-4">Earliest ancestor • 40 million years ago</p>
+
+              <!-- Active Hotspot Detail Box -->
+              <div id="hotspot-detail-box" class="bg-amber-50/90 border border-amber-200 rounded-xl p-4 mb-4 transition-all">
+                <div class="flex items-center gap-2 text-xs font-bold text-amber-900 uppercase tracking-wider mb-1">
+                  <span>🔍 Selected Feature:</span>
+                  <span id="hotspot-feature-name">Four Slender Digits</span>
+                </div>
+                <p id="hotspot-description" class="text-sm text-slate-700 leading-relaxed mb-3">
+                  Unlike modern horses, Eohippus walked on four distinct, thin toes (digits) suited for soft forest floors.
+                </p>
+                <div class="space-y-1.5">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Band 8–9 Phrases to Use:</div>
+                  <div id="hotspot-vocab-tags" class="flex flex-wrap gap-1.5">
+                    <!-- Vocab pills -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Hotspot Buttons for accessibility -->
+              <div class="space-y-1.5">
+                <div class="text-xs font-semibold text-slate-500">Inspect Anatomical Features:</div>
+                <div id="hotspot-quick-buttons" class="grid grid-cols-1 gap-1.5">
+                  <!-- Buttons populated by JS -->
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-stone-100">
+              <div class="text-xs text-slate-500 mb-2 font-medium">Sample Band 8.5 Sentence for this Stage:</div>
+              <blockquote id="inspector-sample-sentence" class="text-xs italic text-slate-700 bg-stone-50 border-l-4 border-amber-500 p-3 rounded-r-lg leading-relaxed">
+                "Forty million years ago, the earliest ancestor, Eohippus, possessed a compact frame supported by four slender, separated toes."
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 1: EVOLUTIONARY ANATOMY & VOCAB LAB                  -->
+    <!-- ========================================================= -->
+    <section id="view-lab" class="hidden space-y-6 animate-pop">
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Quest 1 • Lexical Resource (25% of IELTS Score)</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Evolutionary Anatomy & Vocabulary Lab</h2>
+          <p class="text-sm text-slate-600">Select an academic phrase from the Specimen Bank, then assign it to the exact evolutionary stage it describes.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Lab Progress</div>
+            <div id="lab-progress-text" class="font-bold text-slate-900">0 / 8 Classified</div>
+          </div>
+          <button onclick="resetLab()" class="px-3 py-2 rounded-xl border border-stone-300 hover:bg-stone-100 text-xs font-semibold text-slate-700 cursor-pointer">
+            Reset Lab
+          </button>
+        </div>
+      </div>
+
+      <!-- Phrase Bank -->
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Tap a Band 8+ Descriptive Phrase to Select It:</h3>
+          <span id="lab-selected-indicator" class="text-xs font-semibold text-amber-700">No phrase selected yet</span>
+        </div>
+        <div id="lab-phrase-bank" class="flex flex-wrap gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 4 Stage Drop/Assign Targets -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="lab-stage-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Examiner Feedback Banner -->
+      <div id="lab-feedback-box" class="hidden rounded-2xl p-4 border text-sm transition-all"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 2: PARAPHRASE & OVERVIEW ARCHITECT                   -->
+    <!-- ========================================================= -->
+    <section id="view-architect" class="hidden space-y-6 animate-pop">
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Quest 2 • Task Achievement (25% of IELTS Score)</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Paraphrase & Overview Architect</h2>
+          <p class="text-sm text-slate-600">Build Band 9 Introductions and Overviews by clicking sentence tiles in order. Watch out for examiner traps!</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="architect-round-label" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
+            Challenge 1 of 4
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Challenge Area -->
+        <div class="lg:col-span-8 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span id="architect-type-badge" class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded">Paragraph 1: Introduction</span>
+              <span class="text-xs text-slate-400">Click tiles below to construct sentence</span>
+            </div>
+            <h3 id="architect-prompt-title" class="font-display text-lg font-bold text-slate-900 mt-2">
+              Paraphrase the exam prompt without copying "diagrams below show" or "over a period of 40 million years":
+            </h3>
+            <p id="architect-hint" class="text-xs text-slate-500 mt-1">
+              Tip: Replace "show" with "illustrate", and "development" with "evolutionary progression".
+            </p>
+          </div>
+
+          <!-- Sentence Construction Slot -->
+          <div class="min-h-[96px] bg-stone-50 border-2 border-dashed border-stone-300 rounded-2xl p-4 flex flex-wrap items-center gap-2" id="architect-dropzone">
+            <span class="text-xs text-slate-400 italic">Tap phrase tiles below to assemble your sentence here...</span>
+          </div>
+
+          <!-- Available Tiles (including distractors!) -->
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Available Phrase Tiles (Includes Band 5 Traps — Choose Wisely!):</div>
+            <div id="architect-tiles" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-100">
+            <button onclick="clearArchitectSlots()" class="px-4 py-2 rounded-xl border border-stone-300 hover:bg-stone-100 text-xs font-semibold text-slate-700 cursor-pointer">
+              Clear Sentence
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="checkArchitectSentence()" id="btn-check-architect" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-sm font-semibold shadow transition cursor-pointer">
+                Evaluate Sentence ✓
+              </button>
+              <button onclick="nextArchitectChallenge()" id="btn-next-architect" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow transition cursor-pointer">
+                Next Challenge →
+              </button>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div id="architect-feedback" class="hidden rounded-xl p-4 border text-sm"></div>
+        </div>
+
+        <!-- Examiner Rules Sidebar -->
+        <div class="lg:col-span-4 bg-slate-900 text-stone-100 rounded-2xl p-5 shadow-sm space-y-4">
+          <h3 class="font-display text-lg font-bold text-amber-400">Examiner Checklist: Intro & Overview</h3>
+          <div class="space-y-3 text-xs leading-relaxed text-slate-300">
+            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+              <div class="font-bold text-emerald-400 mb-1">✓ Rule 1: Paraphrase Everything</div>
+              Never copy the prompt word-for-word. Swap <em>"development"</em> → <em>"evolutionary progression"</em> and <em>"40 million years"</em> → <em>"a 40-million-year timeframe"</em>.
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+              <div class="font-bold text-rose-400 mb-1">✗ Trap: Numbers in the Overview</div>
+              Do <strong>not</strong> mention specific fossil names (<em>Eohippus</em>) or exact years (<em>30 million years ago</em>) in your Overview. Save those for Body Paragraphs 1 & 2!
+            </div>
+            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
+              <div class="font-bold text-amber-300 mb-1">★ Two Macro Trends</div>
+              A Band 8+ Overview for this diagram must capture BOTH major changes: <strong>(1) overall growth in body size</strong> and <strong>(2) multi-toed feet fusing into a single hoof</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 3: COMPARISON ARENA (SPEED & PRECISION)              -->
+    <!-- ========================================================= -->
+    <section id="view-arena" class="hidden space-y-6 animate-pop">
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Quest 3 • Coherence, Cohesion & Grammar</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Evolutionary Comparison Arena</h2>
+          <p class="text-sm text-slate-600">Select the most accurate Band 8+ comparative linker or structural verb to contrast evolutionary stages.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-purple-50 border border-purple-200 px-3.5 py-2 rounded-xl text-center">
+            <div class="text-[10px] font-bold uppercase text-purple-700">Question</div>
+            <div id="arena-counter" class="font-bold text-sm text-purple-950">1 / 6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-6">
+        <!-- Side-by-side Stage Mini Visual Comparison -->
+        <div class="grid grid-cols-2 gap-4 bg-stone-50 border border-stone-200 rounded-2xl p-4">
+          <div class="bg-white rounded-xl p-3 border border-stone-200 text-center">
+            <div class="text-[11px] font-bold uppercase text-amber-700" id="arena-left-era">40M Years Ago</div>
+            <div class="font-display font-bold text-base text-slate-900" id="arena-left-name">Eohippus</div>
+            <div class="text-xs text-slate-500 mt-1" id="arena-left-trait">Small stature • 4 slender toes</div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-stone-200 text-center">
+            <div class="text-[11px] font-bold uppercase text-emerald-700" id="arena-right-era">30M Years Ago</div>
+            <div class="font-display font-bold text-base text-slate-900" id="arena-right-name">Mesohippus</div>
+            <div class="text-xs text-slate-500 mt-1" id="arena-right-trait">Larger frame • 3 toes (thicker center)</div>
+          </div>
+        </div>
+
+        <!-- Sentence Prompt -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Complete the Academic Comparison:</div>
+          <div id="arena-sentence" class="font-display text-lg sm:text-xl text-slate-900 leading-relaxed bg-amber-50/50 border border-amber-200/80 rounded-2xl p-5">
+            <!-- Sentence with blank injected by JS -->
+          </div>
+        </div>
+
+        <!-- 4 Multiple Choice Options -->
+        <div id="arena-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Options injected by JS -->
+        </div>
+
+        <!-- Explanation & Next -->
+        <div id="arena-feedback" class="hidden rounded-xl p-4 border text-sm"></div>
+
+        <div class="flex justify-end">
+          <button onclick="nextArenaQuestion()" id="btn-next-arena" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow transition cursor-pointer">
+            Next Comparison →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODE 4: FULL 150+ WORD ESSAY BLUEPRINT CHALLENGE          -->
+    <!-- ========================================================= -->
+    <section id="view-blueprint" class="hidden space-y-6 animate-pop">
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Quest 4 • Full Task 1 Mastery (150+ Words)</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">Band 8.5 Essay Blueprint Builder</h2>
+          <p class="text-sm text-slate-600">Select the strongest Band 8+ paragraph for each of the 4 IELTS structural sections to reach the 150-word requirement.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-slate-900 text-white px-4 py-2 rounded-xl text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Live Word Count</div>
+            <div class="font-display font-bold text-lg"><span id="blueprint-word-count" class="text-amber-400">0</span> <span class="text-xs font-sans text-slate-300">/ 150+ words</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 6 Cols: Section Selector & Choices -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="bp-step-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-100 text-amber-900">
+                Paragraph 1 of 4: Introduction
+              </span>
+              <div class="flex gap-1">
+                <button onclick="selectBlueprintStep(0)" class="bp-dot w-7 h-7 rounded-lg text-xs font-bold border border-stone-300 cursor-pointer">1</button>
+                <button onclick="selectBlueprintStep(1)" class="bp-dot w-7 h-7 rounded-lg text-xs font-bold border border-stone-300 cursor-pointer">2</button>
+                <button onclick="selectBlueprintStep(2)" class="bp-dot w-7 h-7 rounded-lg text-xs font-bold border border-stone-300 cursor-pointer">3</button>
+                <button onclick="selectBlueprintStep(3)" class="bp-dot w-7 h-7 rounded-lg text-xs font-bold border border-stone-300 cursor-pointer">4</button>
+              </div>
+            </div>
+
+            <h3 id="bp-step-title" class="font-display text-lg font-bold text-slate-900">
+              Choose the best Introduction paragraph:
+            </h3>
+            <p id="bp-step-goal" class="text-xs text-slate-500">
+              Goal: Paraphrase the prompt accurately in 1–2 sentences without copying exact phrasing.
+            </p>
+
+            <div id="bp-options-list" class="space-y-3">
+              <!-- Paragraph options populated by JS -->
+            </div>
+
+            <div id="bp-step-feedback" class="hidden rounded-xl p-3.5 border text-xs leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Right 6 Cols: Live Assembled Essay & Examiner Report -->
+        <div class="lg:col-span-6 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+              <div>
+                <h3 class="font-display font-bold text-lg text-slate-900">Your Assembled Task 1 Response</h3>
+                <p class="text-xs text-slate-500">4-Paragraph Recommended Structure</p>
+              </div>
+              <button onclick="copyAssembledEssay()" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-slate-700 transition cursor-pointer">
+                📋 Copy Essay
+              </button>
+            </div>
+
+            <div class="space-y-4 text-sm leading-relaxed text-slate-800" id="bp-essay-preview">
+              <div class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-slate-400 text-xs">
+                <strong>Paragraph 1 (Introduction):</strong> Pending selection...
+              </div>
+              <div class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-slate-400 text-xs">
+                <strong>Paragraph 2 (Overview):</strong> Pending selection...
+              </div>
+              <div class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-slate-400 text-xs">
+                <strong>Paragraph 3 (Body 1 — Eohippus & Mesohippus):</strong> Pending selection...
+              </div>
+              <div class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-slate-400 text-xs">
+                <strong>Paragraph 4 (Body 2 — Merychippus & Modern Horse):</strong> Pending selection...
+              </div>
+            </div>
+          </div>
+
+          <div id="bp-completion-banner" class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-r from-emerald-900 to-slate-900 text-white space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">🎉 Band 8.5 Model Essay Complete!</span>
+              <span id="bp-final-words" class="text-xs font-bold bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full">174 Words</span>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed">
+              You have constructed a cohesive, well-proportioned Task 1 response covering all four evolutionary stages, clear macro trends, and precise anatomical comparisons.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- IELTS BAND 9 CHEAT SHEET MODAL                            -->
+  <!-- ========================================================= -->
+  <div id="cheatsheet-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Quick Reference Guide</span>
+          <h2 class="font-display text-2xl font-bold text-slate-900">IELTS Writing Task 1: Horse Evolution Cheat Sheet</h2>
+        </div>
+        <button onclick="toggleCheatSheet(false)" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 text-sm">
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2">
+          <h3 class="font-display font-bold text-amber-950">1. High-Scoring Anatomical & Evolution Verbs</h3>
+          <ul class="space-y-1.5 text-xs text-slate-700">
+            <li>• <strong>Slender digits / toes:</strong> Thin, separate toes seen in <em>Eohippus</em>.</li>
+            <li>• <strong>Diminished / receded:</strong> Gradually shrank in size (side toes).</li>
+            <li>• <strong>Fused into a single hoof:</strong> Merged to form one solid weight-bearing hoof.</li>
+            <li>• <strong>Overall stature / frame:</strong> Total body height and build.</li>
+            <li>• <strong>Elongated muzzle / facial structure:</strong> Lengthening of the nose and jaw.</li>
+            <li>• <strong>Pronounced mane:</strong> Thicker, more developed hair along the neck.</li>
+          </ul>
+        </div>
+
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
+          <h3 class="font-display font-bold text-emerald-950">2. Cohesive Comparison Structures</h3>
+          <ul class="space-y-1.5 text-xs text-slate-700">
+            <li>• <strong>Chronological transitions:</strong> <em>Ten million years later... / By 15 million years ago... / Over the subsequent 15 million years...</em></li>
+            <li>• <strong>Contrasting traits:</strong> <em>Whereas Eohippus had four toes, Mesohippus possessed only three.</em></li>
+            <li>• <strong>Gradual transformation:</strong> <em>The central digit became increasingly dominant, eventually giving way to a single hoof.</em></li>
+            <li>• <strong>4-Paragraph Plan:</strong> Intro (Paraphrase) → Overview (2 Macro Trends) → Body 1 (Stages 1 & 2) → Body 2 (Stages 3 & 4).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="toggleCheatSheet(false)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+          Back to Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT GAME ENGINE & DATA                             -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // 1. WEB AUDIO API SOUND SYNTHESIZER (Zero External Assets)
+    // -----------------------------------------------------------
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked by browser policy
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSound('click');
+    }
+
+    // -----------------------------------------------------------
+    // 2. GAME STATE & BAND PROGRESSION SYSTEM
+    // -----------------------------------------------------------
+    const gameState = {
+      xp: 0,
+      streak: 0,
+      currentMode: 'museum',
+      museumStage: 0,
+      specimenView: 'both',
+      selectedHotspotIndex: 0,
+      labSolvedIds: new Set(),
+      selectedLabPhraseId: null,
+      architectIndex: 0,
+      architectSelectedTiles: [],
+      architectCompleted: new Set(),
+      arenaIndex: 0,
+      arenaCompleted: new Set(),
+      blueprintStep: 0,
+      blueprintSelections: [null, null, null, null]
+    };
+
+    function awardXP(points, reason) {
+      gameState.xp += points;
+      gameState.streak += 1;
+      updateHUD();
+      showToast(`+${points} XP • ${reason}`, 'success');
+      playSound('success');
+    }
+
+    function resetStreak(reason) {
+      gameState.streak = 0;
+      updateHUD();
+      if (reason) showToast(reason, 'error');
+      playSound('error');
+    }
+
+    function updateHUD() {
+      // Max XP around 500 -> maps Band 5.0 to Band 9.0
+      const maxXP = 480;
+      const ratio = Math.min(1, gameState.xp / maxXP);
+      const rawBand = 5.0 + ratio * 4.0;
+      // Round to nearest 0.5
+      const bandScore = (Math.round(rawBand * 2) / 2).toFixed(1);
+
+      document.getElementById('hud-band').textContent = `Band ${bandScore}`;
+      document.getElementById('hud-xp').textContent = `(${gameState.xp} XP)`;
+      document.getElementById('hud-progress-bar').style.width = `${Math.max(6, Math.round(ratio * 100))}%`;
+      document.getElementById('hud-streak').textContent = `🔥 ${gameState.streak}`;
+
+      // Update Mode Badges
+      document.getElementById('badge-lab').textContent = `${gameState.labSolvedIds.size}/8`;
+      document.getElementById('badge-architect').textContent = `${gameState.architectCompleted.size}/4`;
+      document.getElementById('badge-arena').textContent = `${gameState.arenaCompleted.size}/6`;
+      const bpDone = gameState.blueprintSelections.filter(x => x !== null).length;
+      document.getElementById('badge-blueprint').textContent = `${bpDone}/4`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-900 text-emerald-50 border-emerald-500'
+        : type === 'error'
+        ? 'bg-rose-900 text-rose-50 border-rose-500'
+        : 'bg-slate-900 text-white border-amber-500';
+      toast.className = `pointer-events-auto border-l-4 ${colors} px-4 py-3 rounded-xl shadow-lg text-xs font-semibold animate-pop`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function toggleCheatSheet(show) {
+      playSound('click');
+      const modal = document.getElementById('cheatsheet-modal');
+      if (show) modal.classList.remove('hidden');
+      else modal.classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------
+    // 3. DATA: MUSEUM STAGES & ANATOMICAL HOTSPOTS
+    // -----------------------------------------------------------
+    const STAGES_DATA = [
+      {
+        id: 'eohippus',
+        name: 'Eohippus',
+        era: '40 Million Years Ago',
+        subtitle: 'Earliest forest-dwelling ancestor • 40 million years ago',
+        scaleLabel: 'Relative Height: ~0.4m (Compact Frame)',
+        sampleSentence: 'Forty million years ago, the earliest ancestor, Eohippus, possessed a compact, dog-sized frame supported by four slender, separated toes.',
+        hotspots: [
+          {
+            feature: 'Four Slender Digits',
+            x: 345, y: 215,
+            desc: 'Each foot ended in four thin, distinct toes (digits) spread apart to walk on soft woodland terrain.',
+            vocab: ['four slender toes', 'separated digits', 'multi-toed foot structure']
+          },
+          {
+            feature: 'Compact Body Stature',
+            x: 210, y: 155,
+            desc: 'Eohippus had the smallest stature in the evolutionary sequence, with a short neck and arched back.',
+            vocab: ['compact frame', 'smallest stature', 'diminutive build']
+          },
+          {
+            feature: 'Short Facial Structure',
+            x: 135, y: 145,
+            desc: 'Unlike modern horses, its face and muzzle were short, lacking a prominent mane or elongated jaw.',
+            vocab: ['short muzzle', 'absence of a mane', 'primitive skull shape']
+          }
+        ]
+      },
+      {
+        id: 'mesohippus',
+        name: 'Mesohippus',
+        era: '30 Million Years Ago',
+        subtitle: 'Intermediate ancestor • 30 million years ago',
+        scaleLabel: 'Relative Height: ~0.6m (Noticeably Larger)',
+        sampleSentence: 'Ten million years later, Mesohippus had evolved a slightly larger body, while its foot structure reduced to three toes featuring a noticeably thicker central digit.',
+        hotspots: [
+          {
+            feature: 'Three Toes (Thicker Middle Digit)',
+            x: 345, y: 215,
+            desc: 'The fourth toe disappeared, leaving three toes in total with the middle toe bearing more body weight.',
+            vocab: ['reduced to three toes', 'thicker central digit', 'weight-bearing middle toe']
+          },
+          {
+            feature: 'Increased Body Frame',
+            x: 215, y: 135,
+            desc: 'Over the 10-million-year span, overall body size and leg length increased moderately.',
+            vocab: ['moderate growth in stature', 'longer limbs', 'straighter back']
+          },
+          {
+            feature: 'Lengthening Snout',
+            x: 125, y: 120,
+            desc: 'The face began to elongate slightly compared to Eohippus as diets shifted toward tougher vegetation.',
+            vocab: ['slightly elongated face', 'developing jaw', 'early tuft of mane']
+          }
+        ]
+      },
+      {
+        id: 'merychippus',
+        name: 'Merychippus',
+        era: '15 Million Years Ago',
+        subtitle: 'Plains-adapted grazer • 15 million years ago',
+        scaleLabel: 'Relative Height: ~1.0m (Substantial Growth)',
+        sampleSentence: 'By 15 million years ago, Merychippus exhibited substantial growth in stature, an elongated muzzle, a developing mane, and a dominant middle toe flanked by diminished side digits.',
+        hotspots: [
+          {
+            feature: 'Dominant Middle Toe & Diminished Side Toes',
+            x: 345, y: 215,
+            desc: 'While still three-toed, the central digit became large and hoof-like, whereas the two outer toes shrank considerably.',
+            vocab: ['dominant central toe', 'diminished side digits', 'rudimentary outer toes']
+          },
+          {
+            feature: 'Developing Mane & Elongated Muzzle',
+            x: 115, y: 92,
+            desc: 'Modern equine traits emerged clearly: a much longer face/muzzle and visible hair forming a mane along the neck.',
+            vocab: ['elongated muzzle', 'emerging mane', 'distinctly equine profile']
+          },
+          {
+            feature: 'Muscular, Taller Stature',
+            x: 220, y: 118,
+            desc: 'Its body expanded significantly in height and muscularity to adapt to open grassland running.',
+            vocab: ['substantial increase in size', 'muscular torso', 'extended leg proportions']
+          }
+        ]
+      },
+      {
+        id: 'modern',
+        name: 'Modern Horse',
+        era: 'Present Day',
+        subtitle: 'Contemporary Equus • Present day',
+        scaleLabel: 'Relative Height: ~1.6m (Largest & Fully Developed)',
+        sampleSentence: 'Finally, the modern horse attained the largest overall size, characterized by a pronounced mane, a fully elongated facial structure, and toes completely fused into a single solid hoof.',
+        hotspots: [
+          {
+            feature: 'Single Fused Hoof',
+            x: 345, y: 215,
+            desc: 'All side digits vanished externally, leaving a single, enlarged, keratin-covered hoof built for high-speed endurance.',
+            vocab: ['fused into a single hoof', 'solid weight-bearing hoof', 'complete loss of side toes']
+          },
+          {
+            feature: 'Pronounced Mane & Tail',
+            x: 135, y: 65,
+            desc: 'A thick, flowing mane along an arched muscular neck defines the modern horse silhouette.',
+            vocab: ['pronounced mane', 'arched muscular neck', 'refined facial features']
+          },
+          {
+            feature: 'Largest Stature & Power',
+            x: 225, y: 105,
+            desc: 'Represents the culmination of 40 million years of growth—tall, powerful, and long-limbed.',
+            vocab: ['largest overall stature', 'culmination of growth', 'powerful build']
+          }
+        ]
+      }
+    ];
+
+    function renderMuseumSVG(stageIdx, viewMode) {
+      const s = STAGES_DATA[stageIdx];
+      // Scale factors for horse silhouette across the 4 stages
+      const scales = [0.52, 0.68, 0.85, 1.04];
+      const sc = scales[stageIdx];
+
+      // Foot diagram specifics per stage
+      const footSVGs = [
+        // Stage 0: 4 slender toes
+        `
+        <g transform="translate(345, 175)">
+          <rect x="-48" y="-32" width="96" height="118" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">FOOT DETAIL</text>
+          <!-- Bone shaft -->
+          <rect x="-8" y="-4" width="16" height="32" rx="4" fill="#e7e5e4" stroke="#57534e" stroke-width="1.5"/>
+          <!-- 4 slender toes -->
+          <path d="M-12 28 L-24 66" stroke="#57534e" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M-4 28 L-8 72" stroke="#57534e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M4 28 L8 72" stroke="#57534e" stroke-width="5" stroke-linecap="round"/>
+          <path d="M12 28 L24 66" stroke="#57534e" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="0" y="82" text-anchor="middle" font-size="8.5" font-weight="600" fill="#44403c">4 Slender Toes</text>
+        </g>`,
+        // Stage 1: 3 toes, thicker middle
+        `
+        <g transform="translate(345, 175)">
+          <rect x="-48" y="-32" width="96" height="118" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">FOOT DETAIL</text>
+          <rect x="-9" y="-4" width="18" height="32" rx="4" fill="#e7e5e4" stroke="#57534e" stroke-width="1.5"/>
+          <!-- 3 toes -->
+          <path d="M-10 28 L-20 65" stroke="#57534e" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M0 28 L0 74" stroke="#44403c" stroke-width="8" stroke-linecap="round"/>
+          <path d="M10 28 L20 65" stroke="#57534e" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="0" y="82" text-anchor="middle" font-size="8.5" font-weight="600" fill="#44403c">3 Toes (Thicker Mid)</text>
+        </g>`,
+        // Stage 2: Dominant central toe + diminished side digits
+        `
+        <g transform="translate(345, 175)">
+          <rect x="-48" y="-32" width="96" height="118" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">FOOT DETAIL</text>
+          <rect x="-10" y="-4" width="20" height="32" rx="4" fill="#e7e5e4" stroke="#57534e" stroke-width="1.5"/>
+          <!-- Diminished side toes -->
+          <path d="M-11 28 L-18 54" stroke="#78716c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M11 28 L18 54" stroke="#78716c" stroke-width="3" stroke-linecap="round"/>
+          <!-- Dominant central toe + proto hoof -->
+          <path d="M0 28 L0 68" stroke="#292524" stroke-width="11" stroke-linecap="round"/>
+          <path d="M-8 66 L8 66 L10 75 L-10 75 Z" fill="#b45309"/>
+          <text x="0" y="82" text-anchor="middle" font-size="8.5" font-weight="600" fill="#44403c">Dominant Center</text>
+        </g>`,
+        // Stage 3: Single fused hoof
+        `
+        <g transform="translate(345, 175)">
+          <rect x="-48" y="-32" width="96" height="118" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+          <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="700" fill="#065f46">FOOT DETAIL</text>
+          <rect x="-11" y="-4" width="22" height="34" rx="4" fill="#e7e5e4" stroke="#44403c" stroke-width="1.5"/>
+          <!-- Single thick cannon & hoof -->
+          <path d="M0 30 L0 64" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/>
+          <path d="M-12 62 L12 62 L15 76 L-15 76 Z" fill="#1e293b"/>
+          <text x="0" y="82" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065f46">Single Fused Hoof</text>
+        </g>`
+      ];
+
+      // Mane path appears in stage 2 & 3
+      const maneSVG = stageIdx === 2
+        ? `<path d="M138 68 Q154 55 172 78 L164 84 Q150 68 136 76 Z" fill="#78350f"/>`
+        : stageIdx === 3
+        ? `<path d="M132 58 Q156 42 182 78 L170 86 Q150 58 130 70 Z" fill="#451a03"/>`
+        : '';
+
+      // Muzzle elongation shifts head tip slightly forward in later stages
+      const snoutExtend = stageIdx * 5;
+
+      const bodyGroup = viewMode === 'foot' ? '' : `
+        <g transform="translate(195, 248) scale(${sc}) translate(-195, -248)">
+          <!-- Ground shadow -->
+          <ellipse cx="205" cy="248" rx="82" ry="8" fill="#d6d3d1" opacity="0.7"/>
+          <!-- Tail -->
+          <path d="M268 128 Q294 134 290 ${165 + stageIdx * 12}" stroke="#57534e" stroke-width="${4 + stageIdx * 1.5}" fill="none" stroke-linecap="round"/>
+          <!-- Back Legs -->
+          <path d="M250 155 L258 202 L254 244" stroke="#78350f" stroke-width="${9 + stageIdx}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M236 155 L240 202 L236 244" stroke="#92400e" stroke-width="${9 + stageIdx}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Front Legs -->
+          <path d="M168 158 L166 204 L164 244" stroke="#78350f" stroke-width="${8.5 + stageIdx}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M154 158 L150 204 L148 244" stroke="#92400e" stroke-width="${8.5 + stageIdx}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Torso -->
+          <path d="M146 132 Q205 118 266 130 Q274 152 256 164 Q205 170 152 162 Q140 148 146 132 Z" fill="#b45309"/>
+          <!-- Neck -->
+          <path d="M148 136 L132 76 L156 72 L176 128 Z" fill="#b45309"/>
+          <!-- Mane -->
+          ${maneSVG}
+          <!-- Head & Muzzle -->
+          <path d="M134 72 L${104 - snoutExtend} 88 L${108 - snoutExtend} 100 L142 94 L154 76 Z" fill="#92400e"/>
+          <!-- Ear -->
+          <polygon points="140,72 145,56 151,71" fill="#78350f"/>
+          <!-- Eye -->
+          <circle cx="131" cy="80" r="2.5" fill="#1c1917"/>
+        </g>
+      `;
+
+      const footTransform = viewMode === 'foot'
+        ? `transform="translate(-145, -135) scale(1.65)"`
+        : '';
+
+      // Hotspot pins
+      const hotspotsMarkup = viewMode === 'foot' ? '' : s.hotspots.map((hs, idx) => {
+        const isSelected = idx === gameState.selectedHotspotIndex;
+        return `
+          <g class="cursor-pointer" onclick="selectHotspot(${idx})">
+            <circle cx="${hs.x}" cy="${hs.y}" r="14" fill="#f59e0b" class="hotspot-ring"/>
+            <circle cx="${hs.x}" cy="${hs.y}" r="9" fill="${isSelected ? '#047857' : '#d97706'}" stroke="#ffffff" stroke-width="2.5"/>
+            <text x="${hs.x}" y="${hs.y + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${idx + 1}</text>
+          </g>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 420 270" class="w-full h-full max-h-[300px]">
+          <!-- Subtle Grid Ruler Lines for Scientific Feel -->
+          <line x1="25" y1="248" x2="395" y2="248" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="28" y="262" font-size="9" fill="#78716c" font-weight="600">GROUND LEVEL • EVOLUTIONARY SCALE</text>
+          ${bodyGroup}
+          <g ${footTransform}>
+            ${footSVGs[stageIdx]}
+          </g>
+          ${hotspotsMarkup}
+        </svg>
+      `;
+    }
+
+    function selectMuseumStage(idx) {
+      playSound('click');
+      gameState.museumStage = idx;
+      gameState.selectedHotspotIndex = 0;
+      renderMuseumView();
+    }
+
+    function selectHotspot(idx) {
+      playSound('click');
+      gameState.selectedHotspotIndex = idx;
+      renderMuseumView();
+    }
+
+    function setSpecimenView(mode) {
+      playSound('click');
+      gameState.specimenView = mode;
+      const btnBoth = document.getElementById('view-btn-both');
+      const btnFoot = document.getElementById('view-btn-foot');
+      if (mode === 'both') {
+        btnBoth.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+        btnFoot.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnFoot.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm cursor-pointer';
+        btnBoth.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+      renderMuseumView();
+    }
+
+    function renderMuseumView() {
+      const idx = gameState.museumStage;
+      const stage = STAGES_DATA[idx];
+      const hs = stage.hotspots[gameState.selectedHotspotIndex] || stage.hotspots[0];
+
+      document.getElementById('stage-era-pill').textContent = stage.era;
+      document.getElementById('stage-scale-label').textContent = stage.scaleLabel;
+      document.getElementById('svg-stage-container').innerHTML = renderMuseumSVG(idx, gameState.specimenView);
+
+      // Update stage buttons
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (i === idx) btn.classList.add('stage-card-active');
+        else btn.classList.remove('stage-card-active');
+      }
+
+      // Inspector panel
+      document.getElementById('inspector-badge').textContent = `Stage ${idx + 1} of 4`;
+      document.getElementById('inspector-title').textContent = stage.name;
+      document.getElementById('inspector-subtitle').textContent = stage.subtitle;
+      document.getElementById('hotspot-feature-name').textContent = hs.feature;
+      document.getElementById('hotspot-description').textContent = hs.desc;
+      document.getElementById('inspector-sample-sentence').textContent = `"${stage.sampleSentence}"`;
+
+      document.getElementById('hotspot-vocab-tags').innerHTML = hs.vocab.map(v => `
+        <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-amber-950 text-xs font-semibold shadow-2xs">${v}</span>
+      `).join('');
+
+      document.getElementById('hotspot-quick-buttons').innerHTML = stage.hotspots.map((item, i) => `
+        <button onclick="selectHotspot(${i})" class="text-left px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center justify-between ${
+          i === gameState.selectedHotspotIndex
+            ? 'bg-slate-900 text-white border-slate-900'
+            : 'bg-stone-50 hover:bg-stone-100 text-slate-700 border-stone-200'
+        }">
+          <span>${i + 1}. ${item.feature}</span>
+          <span>${i === gameState.selectedHotspotIndex ? '●' : '○'}</span>
+        </button>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------
+    // 4. MODE 1: EVOLUTIONARY ANATOMY & VOCAB LAB
+    // -----------------------------------------------------------
+    const LAB_ITEMS = [
+      { id: 'v1', phrase: 'four slender, separated toes', target: 0, explanation: 'Eohippus (40M years ago) is the only stage with four thin, separate digits.' },
+      { id: 'v2', phrase: 'smallest, fox-sized stature', target: 0, explanation: 'Eohippus had the most compact body frame before 40 million years of growth.' },
+      { id: 'v3', phrase: 'reduced to three toes with a thicker middle digit', target: 1, explanation: 'Mesohippus (30M years ago) lost its fourth toe and developed a sturdier central toe.' },
+      { id: 'v4', phrase: 'moderate increase in limb length', target: 1, explanation: 'Mesohippus showed intermediate growth in height and leg length compared to Eohippus.' },
+      { id: 'v5', phrase: 'diminished outer toes flanking a dominant central digit', target: 2, explanation: 'In Merychippus (15M years ago), the side toes shrank significantly while the center toe dominated.' },
+      { id: 'v6', phrase: 'elongated muzzle and early developing mane', target: 2, explanation: 'Merychippus first displayed modern head traits: a longer face and visible mane.' },
+      { id: 'v7', phrase: 'digits completely fused into a single solid hoof', target: 3, explanation: 'The Modern Horse has no external side toes—only one large, unified hoof.' },
+      { id: 'v8', phrase: 'largest overall frame with a pronounced mane', target: 3, explanation: 'The Modern Horse represents the peak of size and full mane development.' }
+    ];
+
+    function renderLab() {
+      const bank = document.getElementById('lab-phrase-bank');
+      const grid = document.getElementById('lab-stage-grid');
+      const indicator = document.getElementById('lab-selected-indicator');
+
+      document.getElementById('lab-progress-text').textContent = `${gameState.labSolvedIds.size} / ${LAB_ITEMS.length} Classified`;
+
+      const activeItem = LAB_ITEMS.find(x => x.id === gameState.selectedLabPhraseId);
+      indicator.textContent = activeItem ? `Selected: "${activeItem.phrase}" → Click a stage card below!` : 'Tap a phrase below to select it';
+
+      bank.innerHTML = LAB_ITEMS.map(item => {
+        const solved = gameState.labSolvedIds.has(item.id);
+        const selected = gameState.selectedLabPhraseId === item.id;
+        return `
+          <button
+            onclick="selectLabPhrase('${item.id}')"
+            ${solved ? 'disabled' : ''}
+            class="token-chip px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+              solved
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 line-through opacity-60 cursor-default'
+                : selected
+                ? 'bg-amber-600 text-white border-amber-700 ring-4 ring-amber-200'
+                : 'bg-stone-50 hover:bg-amber-50 text-slate-800 border-stone-300'
+            }"
+          >
+            ${solved ? '✓ ' : ''}${item.phrase}
+          </button>
+        `;
+      }).join('');
+
+      grid.innerHTML = STAGES_DATA.map((stage, sIdx) => {
+        const assignedItems = LAB_ITEMS.filter(item => item.target === sIdx && gameState.labSolvedIds.has(item.id));
+        const isReadyToDrop = gameState.selectedLabPhraseId !== null;
+        return `
+          <div
+            onclick="assignPhraseToStage(${sIdx})"
+            class="rounded-2xl border-2 p-4 transition flex flex-col justify-between min-h-[210px] ${
+              isReadyToDrop
+                ? 'border-amber-400 bg-amber-50/40 hover:bg-amber-50 cursor-pointer shadow-sm'
+                : 'border-stone-200 bg-white'
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold text-amber-700">${stage.era}</span>
+                <span class="text-[11px] font-semibold text-slate-400">${assignedItems.length}/2</span>
+              </div>
+              <h4 class="font-display font-bold text-lg text-slate-900 mb-3">${stage.name}</h4>
+
+              <div class="space-y-2">
+                ${assignedItems.map(ai => `
+                  <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold">
+                    ✓ ${ai.phrase}
+                  </div>
+                `).join('')}
+                ${assignedItems.length < 2 ? `
+                  <div class="p-3 rounded-xl border border-dashed border-stone-300 text-center text-xs text-slate-400">
+                    ${isReadyToDrop ? 'Tap here to assign selected phrase' : 'Awaiting vocabulary match'}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectLabPhrase(id) {
+      if (gameState.labSolvedIds.has(id)) return;
+      playSound('click');
+      gameState.selectedLabPhraseId = (gameState.selectedLabPhraseId === id) ? null : id;
+      renderLab();
+    }
+
+    function assignPhraseToStage(stageIdx) {
+      if (!gameState.selectedLabPhraseId) {
+        showToast('First tap a vocabulary phrase in the bank above!', 'info');
+        return;
+      }
+      const item = LAB_ITEMS.find(x => x.id === gameState.selectedLabPhraseId);
+      const fb = document.getElementById('lab-feedback-box');
+      fb.classList.remove('hidden');
+
+      if (item.target === stageIdx) {
+        gameState.labSolvedIds.add(item.id);
+        gameState.selectedLabPhraseId = null;
+        fb.className = 'rounded-2xl p-4 border text-sm bg-emerald-50 border-emerald-300 text-emerald-950';
+        fb.innerHTML = `<strong>Spot On! (+15 XP)</strong> "${item.phrase}" belongs to <strong>${STAGES_DATA[stageIdx].name}</strong>. ${item.explanation}`;
+        awardXP(15, 'Correctly classified anatomical feature');
+      } else {
+        fb.className = 'rounded-2xl p-4 border text-sm bg-rose-50 border-rose-300 text-rose-950';
+        fb.innerHTML = `<strong>Not quite!</strong> "${item.phrase}" does not describe ${STAGES_DATA[stageIdx].name}. Hint: ${item.explanation}`;
+        resetStreak('Streak reset — review the stage timeline!');
+      }
+      renderLab();
+    }
+
+    function resetLab() {
+      playSound('click');
+      gameState.labSolvedIds.clear();
+      gameState.selectedLabPhraseId = null;
+      document.getElementById('lab-feedback-box').classList.add('hidden');
+      renderLab();
+      updateHUD();
+    }
+
+    // -----------------------------------------------------------
+    // 5. MODE 2: PARAPHRASE & OVERVIEW ARCHITECT
+    // -----------------------------------------------------------
+    const ARCHITECT_CHALLENGES = [
+      {
+        type: 'Paragraph 1: Introduction (Paraphrasing)',
+        prompt: 'Paraphrase: "The diagrams below show the development of the horse over a period of 40 million years."',
+        hint: 'Use formal academic verbs ("illustrate") and noun phrases ("evolutionary progression", "a 40-million-year span"). Avoid copying "below" or "development".',
+        correctOrder: [
+          'The provided diagrams illustrate',
+          'the evolutionary progression of the horse',
+          'across a 40-million-year timeframe,',
+          'highlighting key anatomical and foot transformations.'
+        ],
+        distractors: [
+          'The diagrams below show',
+          'how horses got bigger in the past.'
+        ],
+        explanation: 'Excellent! Replacing "show" with "illustrate" and "development" with "evolutionary progression" immediately demonstrates Band 8+ lexical flexibility.'
+      },
+      {
+        type: 'Paragraph 2: Overview (Trend 1 — Body Size)',
+        prompt: 'Build the first Overview sentence summarizing overall body growth (without mentioning specific fossil names or years):',
+        hint: 'Start with a clear overview signpost ("Overall,") and describe the general upward trend in body size.',
+        correctOrder: [
+          'Overall, the species underwent',
+          'a substantial increase in overall stature,',
+          'evolving from a compact, fox-sized animal',
+          'into a tall, muscular modern equine.'
+        ],
+        distractors: [
+          'starting with Eohippus 40 million years ago',
+          'Overall, the numbers went up dramatically'
+        ],
+        explanation: 'Great discipline! Keeping specific fossil names and exact years out of the Overview prevents premature detail overload.'
+      },
+      {
+        type: 'Paragraph 2: Overview (Trend 2 — Foot Structure)',
+        prompt: 'Build the second Overview sentence summarizing the transformation from toes to a hoof:',
+        hint: 'Use a linking phrase ("In addition,") and describe the merging of separate digits into a single hoof.',
+        correctOrder: [
+          'In addition, its multi-toed foot structure',
+          'gradually simplified as',
+          'slender, separated digits diminished',
+          'and fused into a single solid hoof.'
+        ],
+        distractors: [
+          'because Mesohippus had three toes in 30M BC.',
+          'and the feet changed a lot over time.'
+        ],
+        explanation: 'Band 9 phrasing! Verbs like "simplified", "diminished", and "fused into" precisely capture process evolution.'
+      },
+      {
+        type: 'Paragraph 3: Body Paragraph Transition',
+        prompt: 'Construct a cohesive opening sentence for Body Paragraph 1 introducing Eohippus:',
+        hint: 'Anchor the timeline clearly at 40 million years ago before describing its four toes.',
+        correctOrder: [
+          'At the earliest stage, 40 million years ago,',
+          'Eohippus exhibited a small frame',
+          'supported by four slender toes',
+          'and a notably short facial structure.'
+        ],
+        distractors: [
+          'First of all, the horse was very tiny',
+          'In the overview, Eohippus had four feet'
+        ],
+        explanation: 'Crisp, chronological, and packed with accurate anatomical detail.'
+      }
+    ];
+
+    function renderArchitect() {
+      const ch = ARCHITECT_CHALLENGES[gameState.architectIndex];
+      document.getElementById('architect-round-label').textContent = `Challenge ${gameState.architectIndex + 1} of ${ARCHITECT_CHALLENGES.length}`;
+      document.getElementById('architect-type-badge').textContent = ch.type;
+      document.getElementById('architect-prompt-title').textContent = ch.prompt;
+      document.getElementById('architect-hint').textContent = ch.hint;
+
+      const dropzone = document.getElementById('architect-dropzone');
+      if (gameState.architectSelectedTiles.length === 0) {
+        dropzone.innerHTML = `<span class="text-xs text-slate-400 italic">Tap phrase tiles below to assemble your sentence here...</span>`;
+      } else {
+        dropzone.innerHTML = gameState.architectSelectedTiles.map((tile, idx) => `
+          <button onclick="removeArchitectTile(${idx})" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xs hover:bg-rose-800 transition cursor-pointer">
+            ${tile} ✕
+          </button>
+        `).join('');
+      }
+
+      // Deterministic shuffle based on challenge index so tiles stay stable while clicking
+      const allTiles = [...ch.correctOrder, ...ch.distractors];
+      const shuffled = allTiles
+        .map((val, i) => ({ val, sort: ((i * 7 + gameState.architectIndex * 3) % 11) }))
+        .sort((a, b) => a.sort - b.sort)
+        .map(x => x.val);
+
+      const tilesContainer = document.getElementById('architect-tiles');
+      tilesContainer.innerHTML = shuffled.map(tile => {
+        const isUsed = gameState.architectSelectedTiles.includes(tile);
+        return `
+          <button
+            onclick="addArchitectTile('${tile.replace(/'/g, "\\'")}')"
+            ${isUsed ? 'disabled' : ''}
+            class="token-chip px-3.5 py-2 rounded-xl text-xs font-semibold border cursor-pointer ${
+              isUsed
+                ? 'bg-stone-100 text-stone-400 border-stone-200 cursor-default'
+                : 'bg-white hover:bg-emerald-50 text-slate-800 border-stone-300'
+            }"
+          >
+            ${tile}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function addArchitectTile(tile) {
+      if (gameState.architectSelectedTiles.includes(tile)) return;
+      playSound('click');
+      gameState.architectSelectedTiles.push(tile);
+      renderArchitect();
+    }
+
+    function removeArchitectTile(idx) {
+      playSound('click');
+      gameState.architectSelectedTiles.splice(idx, 1);
+      renderArchitect();
+    }
+
+    function clearArchitectSlots() {
+      playSound('click');
+      gameState.architectSelectedTiles = [];
+      document.getElementById('architect-feedback').classList.add('hidden');
+      renderArchitect();
+    }
+
+    function checkArchitectSentence() {
+      const ch = ARCHITECT_CHALLENGES[gameState.architectIndex];
+      const fb = document.getElementById('architect-feedback');
+      fb.classList.remove('hidden');
+
+      const isExact =
+        gameState.architectSelectedTiles.length === ch.correctOrder.length &&
+        gameState.architectSelectedTiles.every((val, i) => val === ch.correctOrder[i]);
+
+      if (isExact) {
+        fb.className = 'rounded-xl p-4 border text-sm bg-emerald-50 border-emerald-300 text-emerald-950';
+        fb.innerHTML = `<strong>Band 9 Sentence Constructed! (+25 XP)</strong><br/>${ch.explanation}`;
+        if (!gameState.architectCompleted.has(gameState.architectIndex)) {
+          gameState.architectCompleted.add(gameState.architectIndex);
+          awardXP(25, 'Built Band 9 Task 1 sentence');
+        } else {
+          playSound('success');
+        }
+        document.getElementById('btn-next-architect').classList.remove('hidden');
+      } else {
+        const hasDistractor = gameState.architectSelectedTiles.some(t => ch.distractors.includes(t));
+        fb.className = 'rounded-xl p-4 border text-sm bg-rose-50 border-rose-300 text-rose-950';
+        fb.innerHTML = hasDistractor
+          ? `<strong>Watch out for the Examiner Trap!</strong> One of your tiles either copies prompt wording verbatim or puts specific details in the Overview. Remove it and check the order.`
+          : `<strong>Check Sentence Flow:</strong> Make sure all 4 core tiles are selected in logical academic order.`;
+        resetStreak('Check tile order & examiner traps!');
+      }
+    }
+
+    function nextArchitectChallenge() {
+      playSound('click');
+      gameState.architectIndex = (gameState.architectIndex + 1) % ARCHITECT_CHALLENGES.length;
+      gameState.architectSelectedTiles = [];
+      document.getElementById('architect-feedback').classList.add('hidden');
+      document.getElementById('btn-next-architect').classList.add('hidden');
+      renderArchitect();
+    }
+
+    // -----------------------------------------------------------
+    // 6. MODE 3: COMPARISON ARENA
+    // -----------------------------------------------------------
+    const ARENA_QUESTIONS = [
+      {
+        leftEra: '40M Years Ago', leftName: 'Eohippus', leftTrait: '4 slender toes • Compact frame',
+        rightEra: '30M Years Ago', rightName: 'Mesohippus', rightTrait: '3 toes • Larger body',
+        sentence: '______ Eohippus walked on four slender digits, Mesohippus possessed only three toes with a noticeably thicker central digit.',
+        options: ['Whereas', 'Therefore', 'In conclusion', 'Despite of'],
+        correct: 0,
+        explanation: '"Whereas" introduces a direct grammatical contrast between two clauses—essential for Band 8+ Task 1 comparisons.'
+      },
+      {
+        leftEra: '30M Years Ago', leftName: 'Mesohippus', leftTrait: '3 functional toes • Short face',
+        rightEra: '15M Years Ago', rightName: 'Merychippus', rightTrait: 'Dominant middle toe • Elongated muzzle',
+        sentence: 'Over the subsequent 15 million years, the middle toe grew increasingly dominant, while the two outer digits ______ in size.',
+        options: ['diminished considerably', 'expanded rapidly', 'multiplied into four', 'remained identical'],
+        correct: 0,
+        explanation: '"Diminished considerably" accurately describes how the side toes shrank in Merychippus.'
+      },
+      {
+        leftEra: '15M Years Ago', leftName: 'Merychippus', leftTrait: 'Emerging mane • 3 toes',
+        rightEra: 'Present Day', rightName: 'Modern Horse', rightTrait: 'Pronounced mane • Single hoof',
+        sentence: 'By the modern era, the three separate digits of Merychippus had completely ______ a single, weight-bearing hoof.',
+        options: ['fused into', 'divided from', 'reverted to', 'detached into'],
+        correct: 0,
+        explanation: '"Fused into" is the exact process verb examiners look for when describing toes merging into a hoof.'
+      },
+      {
+        leftEra: '40M Years Ago', leftName: 'Eohippus', leftTrait: 'Short snout • No mane',
+        rightEra: '15M Years Ago', rightName: 'Merychippus', rightTrait: 'Longer jaw • Visible mane',
+        sentence: 'In addition to limb changes, Merychippus exhibited a far more ______ muzzle alongside the emergence of a mane.',
+        options: ['elongated', 'diminutive', 'fragmented', 'horizontal'],
+        correct: 0,
+        explanation: '"Elongated" is a high-precision Band 8 adjective describing the lengthening of the horse’s face and jaw.'
+      },
+      {
+        leftEra: '30M Years Ago', leftName: 'Mesohippus', leftTrait: 'Moderate stature (~0.6m)',
+        rightEra: 'Present Day', rightName: 'Modern Horse', rightTrait: 'Largest stature (~1.6m)',
+        sentence: 'Across the entire 40-million-year period, there was ______ in the animal’s overall body stature and muscularity.',
+        options: ['a marked increase', 'a sharp decline', 'negligible variation', 'a temporary plateau'],
+        correct: 0,
+        explanation: 'Nominalization ("a marked increase in...") boosts Grammatical Range and Accuracy in Task 1.'
+      },
+      {
+        leftEra: 'Stage 1 & 2', leftName: 'Early Ancestors', leftTrait: 'Forest-adapted multi-toed feet',
+        rightEra: 'Stage 3 & 4', rightName: 'Later Equines', rightTrait: 'Speed-adapted single hoof',
+        sentence: 'The primitive multi-toed foot structure of early ancestors gradually ______ the streamlined single hoof seen today.',
+        options: ['gave way to', 'stemmed from', 'accounted for', 'consisted of'],
+        correct: 0,
+        explanation: '"Gave way to" is an idiomatic Band 9 transition verb meaning one feature was replaced over time by another.'
+      }
+    ];
+
+    function renderArena() {
+      const q = ARENA_QUESTIONS[gameState.arenaIndex];
+      document.getElementById('arena-counter').textContent = `${gameState.arenaIndex + 1} / ${ARENA_QUESTIONS.length}`;
+      document.getElementById('arena-left-era').textContent = q.leftEra;
+      document.getElementById('arena-left-name').textContent = q.leftName;
+      document.getElementById('arena-left-trait').textContent = q.leftTrait;
+      document.getElementById('arena-right-era').textContent = q.rightEra;
+      document.getElementById('arena-right-name').textContent = q.rightName;
+      document.getElementById('arena-right-trait').textContent = q.rightTrait;
+
+      document.getElementById('arena-sentence').innerHTML = q.sentence.replace(
+        '______',
+        `<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-amber-200/80 text-amber-950 font-bold border-b-2 border-amber-600">[ ? ]</span>`
+      );
+
+      const optsContainer = document.getElementById('arena-options');
+      optsContainer.innerHTML = q.options.map((opt, idx) => `
+        <button
+          onclick="answerArena(${idx})"
+          class="arena-opt-btn text-left p-4 rounded-xl border-2 border-stone-200 bg-white hover:border-purple-500 hover:bg-purple-50/40 font-semibold text-sm text-slate-800 transition cursor-pointer flex items-center gap-3"
+        >
+          <span class="w-7 h-7 rounded-lg bg-stone-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('arena-feedback').classList.add('hidden');
+      document.getElementById('btn-next-arena').classList.add('hidden');
+    }
+
+    function answerArena(selectedIdx) {
+      const q = ARENA_QUESTIONS[gameState.arenaIndex];
+      const fb = document.getElementById('arena-feedback');
+      const btns = document.querySelectorAll('.arena-opt-btn');
+
+      btns.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === q.correct) {
+          b.className = 'arena-opt-btn text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm text-emerald-950 flex items-center gap-3';
+        } else if (idx === selectedIdx) {
+          b.className = 'arena-opt-btn text-left p-4 rounded-xl border-2 border-rose-400 bg-rose-50 font-semibold text-sm text-rose-900 flex items-center gap-3';
+        }
+      });
+
+      // Fill blank visually
+      document.getElementById('arena-sentence').innerHTML = q.sentence.replace(
+        '______',
+        `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-200 text-emerald-950 font-bold">${q.options[q.correct]}</span>`
+      );
+
+      fb.classList.remove('hidden');
+      if (selectedIdx === q.correct) {
+        fb.className = 'rounded-xl p-4 border text-sm bg-emerald-50 border-emerald-300 text-emerald-950';
+        fb.innerHTML = `<strong>Accurate Comparison! (+20 XP)</strong> ${q.explanation}`;
+        if (!gameState.arenaCompleted.has(gameState.arenaIndex)) {
+          gameState.arenaCompleted.add(gameState.arenaIndex);
+          awardXP(20, 'Mastered comparative structure');
+        } else {
+          playSound('success');
+        }
+      } else {
+        fb.className = 'rounded-xl p-4 border text-sm bg-rose-50 border-rose-300 text-rose-950';
+        fb.innerHTML = `<strong>Incorrect Choice:</strong> ${q.explanation}`;
+        resetStreak('Streak reset — check comparative meaning!');
+      }
+
+      document.getElementById('btn-next-arena').classList.remove('hidden');
+    }
+
+    function nextArenaQuestion() {
+      playSound('click');
+      gameState.arenaIndex = (gameState.arenaIndex + 1) % ARENA_QUESTIONS.length;
+      renderArena();
+    }
+
+    // -----------------------------------------------------------
+    // 7. MODE 4: FULL 150+ WORD ESSAY BLUEPRINT BUILDER
+    // -----------------------------------------------------------
+    const BLUEPRINT_STEPS = [
+      {
+        label: 'Paragraph 1 of 4: Introduction',
+        title: 'Choose the best Introduction paragraph:',
+        goal: 'Paraphrase the prompt accurately without copying exact wording.',
+        options: [
+          {
+            band: 'Band 8.5',
+            isBest: true,
+            text: 'The provided diagrams illustrate the evolutionary progression of the horse over a 40-million-year timeframe, with particular emphasis on changes in overall body stature and foot anatomy.',
+            feedback: 'Excellent! Natural paraphrasing ("evolutionary progression", "40-million-year timeframe") sets up both body and foot focus.'
+          },
+          {
+            band: 'Band 5.5 (Too Copied)',
+            isBest: false,
+            text: 'The diagrams below show the development of the horse over a period of 40 million years from Eohippus to the modern horse.',
+            feedback: 'Too close to the prompt ("The diagrams below show the development of the horse over a period of 40 million years"). Examiners deduct marks for lifted phrasing.'
+          }
+        ]
+      },
+      {
+        label: 'Paragraph 2 of 4: Overview',
+        title: 'Choose the best Overview paragraph:',
+        goal: 'Summarize BOTH macro trends (body growth + toes fusing into a hoof) without specific years.',
+        options: [
+          {
+            band: 'Band 8.5',
+            isBest: true,
+            text: 'Overall, the species underwent a substantial increase in body size while gradually adapting from a multi-toed forest dweller into a single-hoofed modern equine. Over time, slender, separated digits diminished and ultimately fused into a single solid hoof.',
+            feedback: 'Spot on! Captures both major trends clearly without listing fossil names or specific years.'
+          },
+          {
+            band: 'Band 6.0 (Premature Details)',
+            isBest: false,
+            text: 'Overall, Eohippus 40 million years ago had four toes, Mesohippus 30 million years ago had three toes, and the modern horse has one hoof.',
+            feedback: 'Listing every stage and year turns your Overview into a mechanical list rather than a high-level summary.'
+          }
+        ]
+      },
+      {
+        label: 'Paragraph 3 of 4: Body Paragraph 1 (Earlier Stages)',
+        title: 'Choose the best Body Paragraph 1 (Eohippus & Mesohippus):',
+        goal: 'Compare the first two stages (40M and 30M years ago) with clear anatomical detail.',
+        options: [
+          {
+            band: 'Band 8.5',
+            isBest: true,
+            text: 'At the earliest stage, 40 million years ago, Eohippus possessed a compact frame supported by four slender, separated toes and a relatively short muzzle. Ten million years later, Mesohippus had evolved a moderately larger stature and longer limbs; in contrast to its predecessor, its foot structure was reduced to three toes featuring a noticeably thicker central digit.',
+            feedback: 'Strong chronological progression and direct comparison ("in contrast to its predecessor").'
+          },
+          {
+            band: 'Band 6.0 (Repetitive Listing)',
+            isBest: false,
+            text: 'Eohippus lived 40 million years ago and it was small and had four thin toes. Next, Mesohippus lived 30 million years ago and it was a bit bigger and had three toes.',
+            feedback: 'Uses informal phrasing ("a bit bigger") and repetitive sentence openings ("Eohippus lived... Mesohippus lived...").'
+          }
+        ]
+      },
+      {
+        label: 'Paragraph 4 of 4: Body Paragraph 2 (Later Stages)',
+        title: 'Choose the best Body Paragraph 2 (Merychippus & Modern Horse):',
+        goal: 'Compare Merychippus (15M years ago) and the Modern Horse, highlighting the hoof, muzzle, and mane.',
+        options: [
+          {
+            band: 'Band 8.5',
+            isBest: true,
+            text: 'By 15 million years ago, Merychippus exhibited substantial growth in muscularity alongside an elongated facial structure and an emerging mane, while its outer toes diminished around a dominant middle digit. Finally, the modern horse attained the largest overall stature, characterized by a pronounced mane and toes completely fused into a single weight-bearing hoof.',
+            feedback: 'Superb finish! Brings the full essay past 170 words with rich, precise vocabulary.'
+          },
+          {
+            band: 'Band 5.5 (Underdeveloped)',
+            isBest: false,
+            text: 'After that came Merychippus which had a mane and a big middle toe. Finally, the modern horse is very big and has one hoof.',
+            feedback: 'Too brief and lacks precision—leaves the total essay under the 150-word minimum.'
+          }
+        ]
+      }
+    ];
+
+    function selectBlueprintStep(stepIdx) {
+      playSound('click');
+      gameState.blueprintStep = stepIdx;
+      renderBlueprint();
+    }
+
+    function chooseBlueprintOption(optIdx) {
+      const step = BLUEPRINT_STEPS[gameState.blueprintStep];
+      const opt = step.options[optIdx];
+      const fb = document.getElementById('bp-step-feedback');
+      fb.classList.remove('hidden');
+
+      if (opt.isBest) {
+        const wasNull = gameState.blueprintSelections[gameState.blueprintStep] === null;
+        gameState.blueprintSelections[gameState.blueprintStep] = opt.text;
+        fb.className = 'rounded-xl p-3.5 border text-xs leading-relaxed bg-emerald-50 border-emerald-300 text-emerald-950';
+        fb.innerHTML = `<strong>${opt.band} Selected!</strong> ${opt.feedback}`;
+        if (wasNull) {
+          awardXP(30, `Completed Essay Paragraph ${gameState.blueprintStep + 1}`);
+        } else {
+          playSound('success');
+        }
+        // Auto advance if next step is still empty
+        if (gameState.blueprintStep < 3 && gameState.blueprintSelections[gameState.blueprintStep + 1] === null) {
+          setTimeout(() => {
+            gameState.blueprintStep += 1;
+            renderBlueprint();
+          }, 900);
+        }
+      } else {
+        fb.className = 'rounded-xl p-3.5 border text-xs leading-relaxed bg-rose-50 border-rose-300 text-rose-950';
+        fb.innerHTML = `<strong>${opt.band} — Try the Stronger Option:</strong> ${opt.feedback}`;
+        resetStreak('Avoid Band 5/6 pitfalls — choose the Band 8.5 paragraph!');
+      }
+      renderBlueprint();
+    }
+
+    function renderBlueprint() {
+      const stepIdx = gameState.blueprintStep;
+      const step = BLUEPRINT_STEPS[stepIdx];
+
+      document.getElementById('bp-step-badge').textContent = step.label;
+      document.getElementById('bp-step-title').textContent = step.title;
+      document.getElementById('bp-step-goal').textContent = `Goal: ${step.goal}`;
+
+      // Step indicator dots
+      document.querySelectorAll('.bp-dot').forEach((dot, i) => {
+        const done = gameState.blueprintSelections[i] !== null;
+        if (i === stepIdx) {
+          dot.className = 'bp-dot w-7 h-7 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer';
+        } else if (done) {
+          dot.className = 'bp-dot w-7 h-7 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 cursor-pointer';
+        } else {
+          dot.className = 'bp-dot w-7 h-7 rounded-lg text-xs font-bold border border-stone-300 text-slate-600 cursor-pointer';
+        }
+      });
+
+      // Options
+      const list = document.getElementById('bp-options-list');
+      list.innerHTML = step.options.map((opt, idx) => {
+        const isChosen = gameState.blueprintSelections[stepIdx] === opt.text;
+        return `
+          <button
+            onclick="chooseBlueprintOption(${idx})"
+            class="w-full text-left p-4 rounded-2xl border-2 transition cursor-pointer ${
+              isChosen
+                ? 'border-emerald-500 bg-emerald-50/70'
+                : 'border-stone-200 bg-stone-50/60 hover:border-amber-400 hover:bg-white'
+            }"
+          >
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
+                isChosen ? 'bg-emerald-200 text-emerald-950' : 'bg-stone-200 text-slate-700'
+              }">Option ${idx === 0 ? 'A' : 'B'}</span>
+              ${isChosen ? '<span class="text-xs font-bold text-emerald-700">✓ Active in Essay</span>' : ''}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${opt.text}</p>
+          </button>
+        `;
+      }).join('');
+
+      // Live Essay Preview & Word Counter
+      const labels = [
+        'Paragraph 1 (Introduction)',
+        'Paragraph 2 (Overview)',
+        'Paragraph 3 (Body 1 — Eohippus & Mesohippus)',
+        'Paragraph 4 (Body 2 — Merychippus & Modern Horse)'
+      ];
+
+      let totalWords = 0;
+      const previewHTML = gameState.blueprintSelections.map((sel, i) => {
+        if (sel) {
+          const words = sel.trim().split(/\s+/).length;
+          totalWords += words;
+          return `
+            <div class="p-3.5 rounded-xl bg-amber-50/40 border border-amber-200/80 text-slate-800">
+              <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-amber-800 mb-1">
+                <span>${labels[i]}</span>
+                <span>${words} words</span>
+              </div>
+              <p class="leading-relaxed">${sel}</p>
+            </div>
+          `;
+        } else {
+          return `
+            <div onclick="selectBlueprintStep(${i})" class="p-3 rounded-xl bg-stone-50 border border-dashed border-stone-300 text-slate-400 text-xs cursor-pointer hover:border-amber-400 transition">
+              <strong>${labels[i]}:</strong> Click to select paragraph...
+            </div>
+          `;
+        }
+      }).join('');
+
+      document.getElementById('bp-essay-preview').innerHTML = previewHTML;
+      document.getElementById('blueprint-word-count').textContent = totalWords;
+
+      const allComplete = gameState.blueprintSelections.every(x => x !== null);
+      const banner = document.getElementById('bp-completion-banner');
+      if (allComplete) {
+        banner.classList.remove('hidden');
+        document.getElementById('bp-final-words').textContent = `${totalWords} Words (Target: 150+)`;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function copyAssembledEssay() {
+      const paragraphs = gameState.blueprintSelections.filter(Boolean);
+      if (paragraphs.length === 0) {
+        showToast('Select at least one paragraph before copying!', 'info');
+        return;
+      }
+      const fullText = paragraphs.join('\n\n');
+      const textarea = document.createElement('textarea');
+      textarea.value = fullText;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Essay copied to clipboard!', 'success');
+        playSound('success');
+      } catch (err) {
+        showToast('Unable to copy automatically.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // -----------------------------------------------------------
+    // 8. TAB / MODE NAVIGATION CONTROLLER
+    // -----------------------------------------------------------
+    function switchMode(mode) {
+      playSound('click');
+      gameState.currentMode = mode;
+
+      const modes = ['museum', 'lab', 'architect', 'arena', 'blueprint'];
+      modes.forEach(m => {
+        const view = document.getElementById(`view-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          view.classList.remove('hidden');
+          tab.className = 'mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-amber-600 text-white shadow cursor-pointer';
+        } else {
+          view.classList.add('hidden');
+          tab.className = 'mode-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-slate-700/70 hover:text-white cursor-pointer';
+        }
+      });
+
+      if (mode === 'museum') renderMuseumView();
+      if (mode === 'lab') renderLab();
+      if (mode === 'architect') renderArchitect();
+      if (mode === 'arena') renderArena();
+      if (mode === 'blueprint') renderBlueprint();
+    }
+
+    // Initialize Application on Load
+    window.onload = function () {
+      updateHUD();
+      switchMode('museum');
+    };
+  </script>
+</body>
+</html>
